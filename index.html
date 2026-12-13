@@ -882,6 +882,15 @@ addEventListener('pagehide',e=>{if(e.persisted)return;dispose();mm&&mm.revert();
 #bg4 .bc-img{width:min(100%,600px);height:auto;aspect-ratio:1/1;align-self:center;padding:0}
 #bg4 .bc-img:before{display:none}
 #bg4 .bc-img img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+
+/* logo centered, full same-color background (2026-12-13) */
+#bg4 .bc-img{width:100%;height:clamp(232px,62vw,302px);aspect-ratio:auto;flex:0 0 auto;align-self:stretch;padding:0;display:flex;align-items:center;justify-content:center}
+#bg4 .bc-img:before{display:none}
+#bg4 .bc:nth-child(1) .bc-img{background:#011A52}
+#bg4 .bc:nth-child(2) .bc-img{background:#06220F}
+#bg4 .bc:nth-child(3) .bc-img{background:#FDFDFD}
+#bg4 .bc:nth-child(4) .bc-img{background:#FFFFFF}
+#bg4 .bc-img img{width:auto;height:100%;aspect-ratio:1/1;object-fit:contain;object-position:50% 50%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 </style>
 
 <div id="abx" role="dialog" aria-modal="true" aria-labelledby="abx-h1" data-lenis-prevent inert>
