@@ -860,6 +860,13 @@ addEventListener('pagehide',e=>{if(e.persisted)return;dispose();mm&&mm.revert();
 
 @media(pointer:coarse){.ct-f:after{display:none}}
 @media(max-width:800px){nav,nav.s{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(5,10,24,.93)}.ct-orb{opacity:.35}}
+
+/* premium brand logo frame (2026-12-13) */
+#bg4 .bc{border-radius:28px;border:1px solid rgba(103,232,249,.28);background:#070D1B;overflow:hidden}
+#bg4 .bc-img,#bg4 .bc[data-k="k1"] .bc-img{position:relative;height:clamp(196px,54vw,248px);min-height:0;padding:24px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:radial-gradient(340px circle at 50% 44%,color-mix(in srgb,var(--a) 42%,transparent),transparent 68%),linear-gradient(160deg,#0B1730,#050A18 72%)}
+#bg4 .bc-img:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.4px);background-size:22px 22px;opacity:.35;-webkit-mask-image:radial-gradient(420px circle at 50% 45%,#000,transparent 78%);mask-image:radial-gradient(420px circle at 50% 45%,#000,transparent 78%)}
+#bg4 .bc-img img{position:relative;z-index:1;width:auto;height:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 50%;border-radius:26px;border:1px solid rgba(255,255,255,.24);box-shadow:0 26px 52px -18px rgba(0,0,0,.88),0 0 0 7px rgba(255,255,255,.035),0 0 46px -8px var(--a)}
+#bg4 .bc-panel{background:linear-gradient(180deg,#0A1328,#070D1B);border-top:1px solid rgba(103,232,249,.16);padding:18px 22px 20px}
 </style>
 
 <div id="abx" role="dialog" aria-modal="true" aria-labelledby="abx-h1" data-lenis-prevent inert>
