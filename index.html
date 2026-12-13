@@ -592,7 +592,7 @@ const cap=(b,d)=>{const fb=(b.lk.find(u=>u[0]=='Facebook'||u[0]=='Website')||[])
 /* 8 identical groups: translateX(-50%) = 4 groups, longer than any viewport, so the loop never shows a gap */
 $('#mt').innerHTML=Array.from({length:8},(_,g)=>B.map(b=>cap(b,g)).join('')).join('');
 $('#ex').innerHTML=['AI & Technology','Content Creation','Digital Creativity','Video Editing','Website Development','Digital Products','Creative Entrepreneurship','Technology Education'].map((t,i)=>`<li class="gl" tabindex="0"><i>${['i','ii','iii','iv','v','vi','vii','viii'][i]}</i><h3>${t}</h3></li>`).join('');
-$('#bg4').innerHTML=B.map((b,i)=>{const fb=(b.lk.find(u=>u[0]=='Facebook')||[])[1];const inner=`<div class="bc-img">${b.im?`<img src="${b.im}" alt="${b.n} logo" loading="lazy">`:''}</div><div class="bc-panel"><small>BRAND</small><span class="vt">${b.n}</span><p>${b.d}</p></div>`;return fb?`<a class="bc" href="${fb}" target="_blank" rel="noopener noreferrer" data-k="${b.k}" style="--a:${b.a}88">${inner}</a>`:`<a class="bc" href="#${b.id}" data-r="${b.id}" data-k="${b.k}" style="--a:${b.a}88">${inner}</a>`}).join('');
+$('#bg4').innerHTML=B.map((b,i)=>{const fb=(b.lk.find(u=>u[0]=='Facebook')||[])[1];const inner=`<div class="bc-img" style="--im:url('${b.im}')">${b.im?`<img src="${b.im}" alt="${b.n} logo" loading="lazy">`:''}</div><div class="bc-panel"><small>BRAND</small><span class="vt">${b.n}</span><p>${b.d}</p></div>`;return fb?`<a class="bc" href="${fb}" target="_blank" rel="noopener noreferrer" data-k="${b.k}" style="--a:${b.a}88">${inner}</a>`:`<a class="bc" href="#${b.id}" data-r="${b.id}" data-k="${b.k}" style="--a:${b.a}88">${inner}</a>`}).join('');
 const plItem=s=>`<a href="${s[1]}" ${X}>${s[0]} <span aria-hidden="true">↗</span></a>`;const plHalf=(arr,dup)=>{let h=arr.map(plItem).join('').repeat(3);if(dup)h=h.replaceAll('<a ','<a tabindex="-1" ');return `<div class="pl-hh"${dup?' aria-hidden="true"':''}>${h}</div>`};const plA=[SOC[0],SOC[1],SOC[2]],plB=[SOC[3],SOC[4]];$('#pl').innerHTML=`<div class="pl-r"><div class="pl-ht">${plHalf(plA,false)}${plHalf(plA,true)}</div></div><div class="pl-r"><div class="pl-ht rv">${plHalf(plB,false)}${plHalf(plB,true)}</div></div>`;
 $('#pg').innerHTML=PROJECTS.length?PROJECTS.map((p,i)=>`<a class="pj" href="#p-${i+1}" data-r="p-${i+1}"><div class="pm"><img src="${p.img}" alt="${p.title}" width="800" height="600" loading="lazy" decoding="async"></div><span class="vt">${p.title}</span><p>${p.cat||''}</p></a>`).join(''):'';
 
@@ -872,6 +872,11 @@ addEventListener('pagehide',e=>{if(e.persisted)return;dispose();mm&&mm.revert();
 #bg4 .bc-img,#bg4 .bc[data-k="k1"] .bc-img{height:clamp(214px,58vw,262px);padding:0;background:#050A18}
 #bg4 .bc-img:before{display:none}
 #bg4 .bc-img img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;border:0;box-shadow:none}
+
+/* frame-filled brand logos, no crop (2026-12-13) */
+#bg4 .bc-img{overflow:hidden}
+#bg4 .bc-img:before{display:block;content:"";position:absolute;inset:-40px;background-image:var(--im);background-size:cover;background-position:50% 50%;filter:blur(34px) saturate(1.25) brightness(.92);transform:scale(1.15);opacity:1;-webkit-mask-image:none;mask-image:none}
+#bg4 .bc-img img{object-fit:contain;object-position:50% 50%}
 </style>
 
 <div id="abx" role="dialog" aria-modal="true" aria-labelledby="abx-h1" data-lenis-prevent inert>
